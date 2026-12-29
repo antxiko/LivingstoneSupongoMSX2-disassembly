@@ -1,0 +1,950 @@
+L 0x7035 resto_escribe_en_ficha Copia unos bytes a los sitios de la ficha que diga una lista; nadie la llama
+L 0x705B resto_crea Coge una ficha y la mete en la lista; nadie la llama
+L 0x6E9A resto_registro El registro C del chip de video; nadie la llama
+L 0x44D5 arranque Prepara la pantalla, las variables y las siete vidas
+L 0x44F5 a_empezar El titulo, y al pulsar el espacio, la partida
+L 0x4522 espera_titulo El titulo se mueve solo hasta que se pulsa el espacio
+L 0x4551 siete_vidas Vidas, armas y puntos, desde el principio
+L 0x455C reinicia_fichas Borra las fichas y los puntos
+L 0x4565 lista_del_jugador En la lista de fichas, solo el
+L 0x457A pon_grabacion El mando sale de una grabacion
+L 0x458F borra_fichas Las doce fichas, a cero
+L 0x45A2 borra_estado Las variables de la sala, a cero
+L 0x45B0 repone_objetos Quita la marca de recogido a los objetos de las salas
+L 0x45C7 empieza_sala Monta la sala y entra en la partida
+L 0x45CA una_vuelta Una vuelta entera de la partida
+L 0x45EF jugador El jugador, segun lo que este haciendo
+L 0x45F9 quita_pertiga Marca la pertiga para borrarla
+L 0x4675 en_el_aire Sin suelo debajo: cae
+L 0x46B4 vuela_pertiga En el aire
+L 0x46F9 pose_salto La postura del salto
+L 0x4711 muere_pincho Cae hecho un ovillo y pierde una vida
+L 0x4744 cae_al_agua Se hunde, y pierde una vida
+L 0x479F agachado Con abajo
+L 0x47B1 anda_derecha Doce pasos para coger velocidad
+L 0x47D4 anda_izquierda Doce pasos para coger velocidad
+L 0x47F7 salta Hacia el lado que mira
+L 0x4855 lanza_arma Acaba de lanzar
+L 0x487D mira_salto Con arriba, salta; con abajo, se agacha
+L 0x48F1 se_para Quieto, mirando a su lado
+L 0x4914 lee_postura De la tabla HL: ritmo, primera postura, ultima y velocidades
+L 0x4929 pierde_vida Una vida menos. OPERA cambia aqui de donde se leen
+L 0x4968 mareado No se le puede mover hasta que toca el suelo
+L 0x498D clavado Lo mismo, y tarda mas
+L 0x49B7 carga_arma Con el disparo apretado sube la fuerza; al soltarlo, lanza
+L 0x49D5 sube_fuerza Dos puntos mas de fuerza, hasta 60
+L 0x4A0A planta_pertiga Clava la pertiga en el suelo
+L 0x4A4E mira_suelo Bordes de la pantalla y suelo bajo los pies
+L 0x4A81 tamano_ficha El tamano de la figura, de la tabla 0xA439
+L 0x4AA6 mira_bordes Los cuatro de la pantalla
+L 0x4AE3 borde_arriba Lo apunta
+L 0x4AE8 borde_izquierdo Lo apunta
+L 0x4AED borde_abajo Lo apunta
+L 0x4AF2 mira_paredes Paredes a los lados, segun la tabla 0xA5AF
+L 0x4B2F freno Pierde tiempo segun cuantas fichas falten para 11
+L 0x4B40 entra_en_la_sala Fuera lo que habia, y a montarla
+L 0x4B43 carga_sala Todo a cero y la sala nueva
+L 0x4B49 dibuja_fichas Recorre la lista: pone cada ficha en losetas o en sprites
+L 0x4B4C monta_sala Decorado, gente y pantalla de la sala
+L 0x4B5F plataforma_0 La plataforma de la sala 0: sale cuando se pisa
+L 0x4B65 plataforma_agua La plataforma de las salas 1 a 3
+L 0x4B6B plataforma_42 La plataforma de la sala 42
+L 0x4B71 plataforma_38 La plataforma de las salas 38 y 41
+L 0x4B7D lleva_plataforma Si hay plataforma, la mueve
+L 0x4B85 plataforma_si_pisa Solo si el jugador esta encima
+L 0x4B8B pon_plataforma Pone la plataforma en C, B
+L 0x4BA3 elige_arma Las teclas de las cuatro armas
+L 0x4BA7 pon_arma Cambia el arma elegida si no esta en el aire
+L 0x4BC6 crea_arma Crea el arma elegida: 1 bumeran, 2 cuchillo, 3 granada
+L 0x4C28 crea_cuchillo El cuchillo
+L 0x4C56 crea_granada La granada
+L 0x4C85 llega_buitre De vez en cuando, el pajaro que se lleva al jugador
+L 0x4CC2 mira_salidas Si el jugador toca un borde, cambia de sala
+L 0x4D4B pasa_sala Entra en la sala A
+L 0x4D6F entra_sala Coloca al jugador y monta la sala
+L 0x4D8B limpia_y_monta Borra las demas fichas y monta la sala
+L 0x4DAB quita_plataforma Borra la plataforma
+L 0x4DBC mira_derecha Z si va hacia la derecha
+L 0x4DC7 mira_izquierda No Z si va hacia la izquierda
+L 0x4DD5 lee_mando_o_grabacion El mando de verdad, o el de la grabacion
+L 0x4E09 avanza_grabacion El dato siguiente de la grabacion
+L 0x4E29 anima_una Postura siguiente, de C a B, cada E pasos; con acarreo al cambiar
+L 0x4E3B anima_vuelta Lo mismo, dando la vuelta con la figura del reves
+L 0x4E82 pausa_y_abandono STOP para la partida hasta volver a pulsarlo; BS la abandona
+L 0x4E9E azar Un numero al azar en A
+L 0x4EBF multiplica HL = A x DE
+L 0x4ED2 espera_bc Cuenta BC hasta cero
+L 0x4ED8 resto_por_16 Resto: L x 16. Nadie lo llama
+L 0x4EDF escribe Escribe el texto HL: un 0 lleva detras fila y columna; 0xFF acaba
+L 0x4EFB pon_letra Escribe una letra y avanza el cursor
+L 0x4F1C fija_sitio La posicion nueva pasa a ser la anterior
+L 0x4F2C vuelve_atras La posicion anterior vuelve a ser la nueva
+L 0x4F3D ficha_de_sala Llena una ficha con los nueve bytes de la sala
+L 0x4F86 ficha_con_datos Llena una ficha: B, tipo; C, postura; DE, X; HL, Y; A, velocidad
+L 0x4FA4 borra_ficha Una ficha a cero, viva y recien entrada
+L 0x4FBC busca_hueco Una ficha libre de las siete de los demas, y a la lista; acarreo si no hay
+L 0x4FDE sube Velocidad hacia arriba
+L 0x4FE8 baja Velocidad hacia abajo
+L 0x4FF2 va_derecha Velocidad hacia la derecha
+L 0x4FFE va_izquierda Velocidad hacia la izquierda
+L 0x500A guarda_entrada Guarda por donde entro el jugador, para volver si muere
+L 0x504D copia_entrada Copia la entrada guardada, para volver de un subterraneo
+L 0x505D vuelve_a_la_entrada Pone al jugador donde entro
+L 0x507E distancia_y Filas hasta el jugador; acarreo segun el lado
+L 0x5088 distancia_x Columnas hasta el jugador; acarreo segun el lado
+L 0x5092 toca_jugador Acarreo si la ficha toca al jugador
+L 0x50A4 toca_de_pie Acarreo si toca al jugador, que esta de pie
+L 0x50AB toca_agachado Agachado es mas bajo
+L 0x50C6 toca_bumeran Acarreo si la toca el bumeran
+L 0x50D7 toca_granada Acarreo si la toca la granada, o su explosion
+L 0x50F0 resto_explota Resto: haria explotar la granada al tocar. Nadie lo llama
+L 0x50F6 toca_explosion La explosion coge 20 puntos
+L 0x50FC toca_cuchillo Acarreo si la toca el cuchillo
+L 0x5159 rumbo_al_azar Un rumbo y un tiempo al azar
+L 0x516F vuela_al_azar Hasta que esta cerca
+L 0x51B6 busca_tipo IY, la primera ficha del tipo A; acarreo si no hay
+L 0x51D8 busca_marca IY, la ficha que lleva A en +0x12
+L 0x51FA mata_jugador Lo marca para que muera
+L 0x5213 clava_jugador Lo marca para que muera pinchado
+L 0x5227 marea_jugador Lo deja sin moverse y le quita comida y bebida
+L 0x5255 mueve_fichas Llama a la rutina de cada ficha de la lista
+L 0x52A3 salta_hl jp (hl)
+L 0x52E8 rut_cuchillo Tipo 2: recto hasta dar en algo
+L 0x5308 rut_granada Tipo 3: en parabola hasta el suelo
+L 0x535A rut_pertiga El salto con pertiga
+L 0x5418 suelta_pertiga Arriba del todo: sale volando segun la fuerza
+L 0x543D cabe_pertiga Si arriba no hay sitio, no sale
+L 0x547A deja_pertiga Quita la pertiga
+L 0x548F rut_puntos Tipo 5: el numero sube y se suma a los puntos
+L 0x54B3 rut_buitre Tipo 7: vuela y, si toca al jugador, se lo lleva a su nido
+L 0x552B rut_nada Los que no se mueven
+L 0x5557 da_puntos Se convierte en el numero de sus puntos
+L 0x555E al_nido El jugador aparece en la sala 57
+L 0x557D pon_puntos Tipo 5 con las posturas B y C, y su sonido
+L 0x5590 rut_sudor Tipo 8: las gotas sobre la cabeza
+L 0x55A0 gasta_comida Cada tres segundos, un punto menos de viveres y de agua; a cero se muere
+L 0x5683 borra_plataforma Diez losetas
+L 0x569F pinta_plataforma Pinta sus losetas
+L 0x56C4 arrastra_jugador Si va encima, se mueve con ella
+L 0x56F5 buitre_en_el_nido En la sala 57 suelta al jugador y se va
+L 0x570B rut_planta Tipo 9: la planta carnivora, que se traga al jugador
+L 0x57E4 rut_rebota Tipos 25 y 33: va rebotando y mata al tocar
+L 0x5818 rut_idolo Tipo 35: solo se anima
+L 0x586C rut_gota Tipo 46
+L 0x58A3 rut_fuego El que cae del techo
+L 0x58D8 trampilla Suelo falso: cae a la sala 55 o a la 58, al azar
+L 0x58EF cae_a_sala Entra en la sala E
+L 0x58FA paso_43 Baja de la sala 43 a la 44
+L 0x5907 paso_52 Sale de la sala 52 a la 53
+L 0x5914 pinchos_suelo Los pinchos de las salas 45, 47, 49 y 50 matan
+L 0x5920 fuego_35 El fuego de la sala 35 mata
+L 0x592C lanzas_29 Las baldosas de la sala 29 sueltan lanzas
+L 0x5932 lanzas_30 Las de la sala 30
+L 0x5938 lanzas_31 Las de la sala 31
+L 0x593E lanzas_32 Las de la sala 32
+L 0x5942 suelta_lanzas Crea las lanzas que tocan, tres como mucho
+L 0x59A0 llega_tipo_24 De vez en cuando entra uno del tipo 24
+L 0x59DB llega_tipo_25 De vez en cuando sale uno del tipo 25
+L 0x59FA llega_tornado De vez en cuando, el tornado
+L 0x5A19 crea_hacia_jugador Una ficha que va hacia el jugador
+L 0x5A36 toca_ahora Al azar, y con menos de cuatro a la vez
+L 0x5A3C quedan_menos_de_4 Acarreo si hay menos de cuatro
+L 0x5A42 llegan_fuegos Uno por cada lado
+L 0x5A6E puente_49 El interruptor de la sala 49
+L 0x5A7D puente_50 El interruptor de la sala 50
+L 0x5A8C idolo_28 El idolo cuenta las gemas y manda a la puerta que toque
+L 0x5AD8 elige_puerta Con las cinco gemas se va a la sala 29; sin ellas, a la de la primera que falta
+L 0x5B2C final El encuentro con Livingstone
+L 0x5B5D ha_pasado_un_segundo No Z una vez por segundo
+L 0x5B66 cinco_segundos Espera cinco segundos
+L 0x5B7A dice_livingstone El bocadillo: Livingstone, supongo
+L 0x5B8D responde El otro bocadillo
+L 0x5BA2 segundos_bocadillos Continuara, y OK
+L 0x5BB7 monta_decorado Monta el decorado de la sala con sus piezas
+L 0x5C28 borra_mapa El mapa de losetas a cero
+L 0x5C36 crea_gente Crea los personajes de la sala que no se hayan recogido
+L 0x5C93 rutinas_sala Ejecuta las rutinas propias de la sala
+L 0x5CAF rutina_iy Salta a la que apunta IY
+L 0x5CB6 pon_loseta Escribe la loseta A en el mapa
+L 0x5CC1 puentes_al_entrar Deja los puentes de las salas 45, 47, 49 y 50 como estaban
+L 0x5D0E puente_izq_49 Losetas del puente en la sala 49
+L 0x5D18 hueco_izq_45 En la 45, el hueco
+L 0x5D3D puente_der_50 Losetas del puente en la sala 50
+L 0x5D47 hueco_der_47 En la 47, el hueco
+L 0x5D87 pon_musica HL, DE y BC, las tres partituras
+L 0x5DB5 pon_efecto Efecto en el canal que este libre
+L 0x5DCB canal_libre Z si el canal A no esta sonando
+L 0x5DE7 pon_canal La partitura HL en el canal A
+L 0x5E3B toca Un paso de los tres canales y sus registros del PSG
+L 0x5E62 escribe_psg Periodos, volumenes, mezcla y ruido
+L 0x5EF5 paso_canal Un paso de un canal: dura la nota o lee la orden siguiente
+L 0x5F2B envolvente_volumen Suma al volumen el dato siguiente; 0x80 repite y 0x81 acaba
+L 0x5F71 envolvente_tono Lo mismo con el periodo
+L 0x5FC2 lee_orden Ejecuta la orden siguiente de la partitura
+L 0x5FD5 mus_fin Orden 0: fin
+L 0x5FDF mus_llama Orden 2: llama a otra partitura
+L 0x5FF0 mus_nota Orden 4: nota, con su periodo y lo que dura
+L 0x6037 mus_volumen Orden 6: volumen
+L 0x6040 mus_sin_ruido Orden 10: quita el ruido del canal
+L 0x605D mus_ruido Orden 8: pone el ruido en el canal
+L 0x607A mus_periodo_ruido Orden 12: periodo del ruido
+L 0x6085 mus_env_volumen Orden 14: envolvente de volumen
+L 0x6098 mus_env_tono Orden 16: envolvente de tono
+L 0x60AB mus_salta Orden 18: sigue en otra direccion
+L 0x60B7 mus_vuelve Orden 20: vuelve de la llamada
+L 0x60DC mus_registro Orden 22: escribe un registro del PSG
+L 0x60F1 mete_vuelta Guarda DE en la pila del canal
+L 0x6102 saca_vuelta Saca DE de la pila del canal
+L 0x6113 truco_opera Si en 0xD000 pone OPERA: vidas sin fin, y fuera los enemigos que se digan
+L 0x617B curva_bumeran La vuelta del bumeran, por cuartos
+L 0x61D9 pon_sitio Pone la posicion DE, HL
+L 0x61E6 sitio_jugador DE y HL, la posicion del jugador
+L 0x61F2 lee_sitio DE y HL, la posicion de la ficha; Z si mira a la derecha
+L 0x6203 resto_acelera Resto: mas velocidad en X. Nadie lo llama
+L 0x620D resto_frena Resto: menos velocidad en X. Nadie lo llama
+L 0x6217 cae_mas Mas velocidad hacia abajo
+L 0x6221 sube_mas Mas velocidad hacia arriba
+L 0x622B avanza_doble Avanza, y otra vez en X
+L 0x6242 avanza_triple Avanza, y dos veces mas en X
+L 0x624D resto_rozamiento Resto: pierde velocidad en X y avanza. Nadie lo llama
+L 0x6260 avanza Suma las dos velocidades a la posicion
+L 0x6287 con_signo BC, C con su signo
+L 0x628F rut_guion Los demas tipos: la rutina de su guion
+L 0x629E anima_guion Se anima con lo que dice su guion
+L 0x62E3 pon_en_sitio Lo pone en la columna C y la fila B
+L 0x62F8 sitio_al_azar Un sitio al azar, y en A su loseta
+L 0x6311 toca_por_guion Con el tamanio de su guion
+L 0x6317 tamano_guion L, el alto; E, el ancho
+L 0x632A tramo_guion IY, el tramo del recorrido que toca
+L 0x6341 le_han_dado Acarreo si lo toca un arma
+L 0x6344 le_dan Lo mismo, con el tamano en L y E
+L 0x6364 abre_1 Interruptor: abre una pared de la columna 12
+L 0x6374 abre_3 Interruptor: abre una de la columna 0
+L 0x6380 abre_pared Borra las dos columnas, A filas
+L 0x639A si_le_dan_puntos Si le han dado, da sus puntos
+L 0x63A6 apunta_x Velocidad en X hacia el jugador
+L 0x63B9 apunta_y Velocidad en Y hacia el jugador
+L 0x63CB misma_altura Acarreo si el jugador esta a su altura, y apunta a su lado
+L 0x63DF jugador_encima Acarreo si el jugador esta mas arriba
+L 0x63EC jugador_a_tiro Apunta en las dos direcciones
+L 0x63F8 por_tres E = A x 3
+L 0x63FF g_apunta Tirador que apunta siempre
+L 0x642D g_recto Tirador que solo tira a su altura
+L 0x644D g_lejos Tirador que no tira de cerca
+L 0x6459 g_apunta_2 Igual que el primero
+L 0x645F g_hacia_arriba Tirador que solo tira hacia arriba
+L 0x6469 g_al_azar Tirador hacia arriba, al azar
+L 0x6489 g_intocable Tirador al que no se puede dar
+L 0x6490 dispara Crea lo que lanza, con el guion siguiente
+L 0x64FB p_marea Proyectil que cae y marea
+L 0x6520 p_acaba El proyectil se borra y quien lo lanzo puede tirar otra vez
+L 0x6537 p_recto Proyectil recto que mata
+L 0x6554 p_cae Proyectil que cae y mata
+L 0x6563 p_rebota Proyectil que rebota
+L 0x656A p_sube Proyectil hacia arriba que mata
+L 0x658C p_sube_marea Proyectil hacia arriba que marea
+L 0x6599 g_recorrido Animal con recorrido: mata, y se le puede dar
+L 0x65A5 g_recorrido_duro Animal con recorrido al que no se puede dar
+L 0x65AE sigue_recorrido Tramos de pasos y velocidades, en bucle
+L 0x65E4 g_comida Al cogerla, los viveres al maximo
+L 0x65F6 g_bebida Al cogerla, el agua al maximo
+L 0x6608 g_gema Una gema: tambien da una vida
+L 0x661F recoge Lo borra y apunta que ya se ha cogido
+L 0x6637 rebota_y_mata Se mueve y mata al tocar
+L 0x6664 g_murcielago Va hacia el jugador y se vuelve al chocar
+L 0x66A7 sale_escondido El que sale cuando el jugador esta cerca
+L 0x66E7 g_escondido Sale, dispara y se esconde
+L 0x674A a_decimal HL en cinco cifras, en 0xE232
+L 0x6794 escribe_numero Escribe HL con A cifras
+L 0x67BC borra_vida Borra una vida del marcador
+L 0x67D2 gana_vida Una vida mas; siete como mucho
+L 0x67E6 fuerza_a_cero La barra de la fuerza, a cero
+L 0x67ED comida_llena La comida al maximo
+L 0x67F5 bebida_llena La bebida al maximo
+L 0x67FD pinta_marcador El marcador entero
+L 0x680C pinta_puntos Los puntos, en la fila 21
+L 0x6937 pon_interrupcion Guarda el gancho 0xFD9F y pone el del juego
+L 0x694F pon_psg Escribe C en el registro A del PSG
+L 0x6957 lee_mando 0xDA64: los dos mandos, el cursor y las seis teclas de 0xCC04
+L 0x6996 suma_direccion Anade la direccion A del mando
+L 0x69A5 suma_disparo Anade el disparo
+L 0x69B6 mira_una_tecla La fila A, con la mascara E
+L 0x69BA mira_tecla Fila A del teclado, teclas E
+L 0x69C1 resto_lee_tecla La que haya en el teclado, por la BIOS; nadie la llama
+L 0x69D4 lee_direccion La del mando A
+L 0x69DB lee_boton El del mando A
+L 0x69E2 lee_numeros Las teclas de las cuatro armas
+L 0x6A01 tecla_abandona Fila 7, bit 5: BS
+L 0x6A07 tecla_pausa Fila 7, bit 4: STOP
+L 0x6A0E tecla_espacio Z si no esta pulsado
+L 0x6A15 vuelca_letra La letra A en la columna C y la fila B
+L 0x6A40 vuelca_loseta La loseta A en la columna C y la fila B
+L 0x6A56 dir_vram HL, la direccion de la VRAM de la columna C y la fila B
+L 0x6A5F dir_mapa HL, la loseta de la columna C y la fila B
+L 0x6A72 se_cortan Acarreo si se cortan dos tramos
+L 0x6A7A tapa_las_figuras Las losetas que hay debajo de cada una se pintaran otra vez
+L 0x6A91 tapa_una Las de debajo de una figura
+L 0x6AD2 rio_de_29 Mueve el fondo de la sala 29
+L 0x6B2E barra_fuerza La del disparo
+L 0x6B3D barra_comida La de los viveres
+L 0x6B46 barra_bebida La del agua
+L 0x6B4D pinta_barra Lo que queda, de color; lo gastado, en negro
+L 0x6B6E pinta_cambios Solo las losetas distintas de las de antes
+L 0x6B9E marca_arma Pone del reves el dibujo del arma elegida
+L 0x6BC8 dir_arma Donde esta en el marcador el arma A
+L 0x6BD4 invierte_arma Sus puntos, del reves
+L 0x6BDC limpia_pantalla Todo de un color, y el marcador
+L 0x6BFA loseta_a_la_pantalla La copia el chip de video, de 6 por 8 puntos
+L 0x6C66 loseta_al_cuadro La misma, al sitio donde se montan las figuras
+L 0x6CD5 copia_rectangulo Lo copia el chip de video, sin mirar lo que hay
+L 0x6D26 copia_figura Lo mismo, sin los puntos transparentes
+L 0x6D77 invierte_rectangulo Cada punto, con sus bits del reves
+L 0x6DBC llena_rectangulo De un color
+L 0x6E06 letra_a_la_vram B filas de C puntos
+L 0x6E09 letra_a_la_vram_1 Una fila
+L 0x6E17 resto_letra_reves La letra del reves; nadie la llama
+L 0x6E2A fila_a_la_vram C puntos de HL a la direccion DE
+L 0x6E4F resto_fila_reves La fila del reves; nadie la llama
+L 0x6E76 llama_a_la_bios La rutina IX
+L 0x6E7D resto_llama_subrom La rutina IX de la otra ROM; solo la usa el arranque
+L 0x6E84 resto_espera_el_chip Trozo de otra version de la espera; nadie llega
+L 0x6EA5 espera_al_chip Hasta que el de video acaba la orden
+L 0x6EBF pinta_las_fichas Coloca las que se han movido y pinta las que hagan falta
+L 0x6F0B quita_la_ficha Ya pintada por ultima vez
+L 0x6F21 ficha_de_la_lista IX, la siguiente; Z si no hay mas
+L 0x6F3E mete_en_lista Por orden: A dice cual va delante
+L 0x6F9B saca_de_la_lista Y corre las demas
+L 0x6FD2 crea_y_mete Una ficha libre, y a la lista; nadie la llama
+L 0x6FEF ficha_libre La primera de las doce; acarreo si no hay
+L 0x7013 resto_borra_fichas Las doce y la lista; nadie la llama
+L 0x7064 coloca_la_ficha Donde se pinta, y que rectangulo ensucia
+L 0x719C no_se_ve Fuera de la pantalla
+L 0x71A5 busca_dibujo El del tipo y la postura: donde esta y lo que mide
+L 0x71D6 x_en_puntos Seis por columna
+L 0x71E6 y_en_puntos Ocho por fila
+L 0x71F8 pinta_un_grupo Las fichas que se tocan, a la vez
+L 0x7251 se_junta Si toca el rectangulo, y no lo hace muy grande, entra en el
+L 0x72C1 mete_en_el_grupo La ficha IX
+L 0x72CF saca_del_grupo IX, la siguiente
+L 0x72DD grupo_desde_el_principio Donde empieza su lista
+L 0x72E4 monta_el_grupo Fondo, figuras y a la pantalla
+L 0x744A el_mayor A o B
+L 0x744E el_menor A o B
+L 0x7454 enciende_musica Empieza a tocar en la interrupcion
+L 0x7464 resto_apaga_musica Calla y la para; nadie la llama
+L 0x746E calla Los tres canales con la partitura vacia
+L 0x747A musica_presentacion La del titulo y el final
+L 0x7486 interrupcion Cuenta segundos y toca; detras queda el gancho de antes
+D 0x0103 0x0104 suelto_1 Un byte que no se usa
+D 0x0104 0x1BC2 decorados Los 62: cuantas piezas, y por cada una columna, fila y que pieza
+D 0x1BC2 0x1BC3 suelto_2 Un byte que no se usa
+D 0x1BC3 0x1C41 tabla_decorados Donde empieza cada uno, contando desde 0x0103
+D 0x1C41 0x1C42 suelto_3 Un byte que no se usa
+D 0x1C42 0x2664 piezas Las 142 piezas: ancho, alto y losetas
+D 0x2664 0x3234 letras 63 letras y dibujos del marcador, de 6 por 8 puntos de 256 colores
+D 0x3234 0x32A4 tabla_figuras Por tipo: donde estan sus posturas
+D 0x32A4 0x347A posturas Por postura: que dibujo
+D 0x347A 0x378A dibujos X, Y, ancho y alto en la memoria de video, desde la linea 276
+D 0x378A 0x37F4 tamanos Alto y ancho de cada tipo, para mirar suelo y paredes
+D 0x37F4 0x3808 recogidos Donde se marca que cada objeto se ha cogido
+D 0x3808 0x381A recogidas_las_gemas Lo mismo; las cinco primeras, las gemas
+D 0x381A 0x3823 teclas Cuantas, y de cada una su mascara y su fila
+D 0x3823 0x3829 premios Los puntos: 100, 250 y 500
+D 0x3829 0x383D tablas_varias Teclas de las armas y losetas
+D 0x383D 0x3863 grabacion_titulo El mando grabado del titulo
+D 0x3863 0x386A grabacion_final El mando grabado del final
+D 0x386A 0x3874 plataforma Las losetas de la plataforma
+D 0x3874 0x3893 columnas_lanzas En que columnas caen lanzas en las salas 29 a 32
+D 0x3893 0x38EC posturas_jugador Ritmo, posturas y velocidades de cada movimiento del jugador
+D 0x38EC 0x38FA sitios_paredes Losetas que se miran alrededor del jugador
+D 0x38FA 0x3904 recorrido_pertiga Cuanto avanza en cada postura del salto con pertiga
+D 0x3904 0x3974 rutinas_tipos La rutina de cada uno de los 56 tipos
+D 0x3974 0x39F0 tabla_salas Donde esta la ficha de cada una de las 62 salas
+D 0x39F0 0x4246 salas Las 62 salas: cuatro salidas, personajes de nueve bytes y rutinas propias
+D 0x4246 0x44A4 guiones Tamano, lo que lanzan, rutina, posturas y tramos
+D 0x44A4 0x44D5 puertas_del_idolo A que sala manda, segun la gema que falta
+D 0x45C5 0x45C7 pila_guardada La del principio, para volver a empezar
+D 0x4B9F 0x4BA3 bits_armas Un bit por arma
+D 0x50EF 0x50F0 suelto Un ret nc que no se ejecuta
+D 0x5D6E 0x5D86 ordenes_musica Las doce ordenes de las partituras
+D 0x5D86 0x5D87 envolvente_nula Una envolvente que no cambia nada
+D 0x6162 0x6176 enemigos_del_truco Los tipos que se pueden quitar, por orden
+D 0x6176 0x617B palabra_del_truco OPERA
+D 0x6817 0x6937 texto_marcador El dibujo del marcador, en letras
+D 0x69AE 0x69B6 direcciones De la direccion del mando a sus bits
+D 0x6ACE 0x6AD2 armas_marcador La X de cada arma en el marcador
+D 0x7452 0x7454 silencio Una partitura vacia
+D 0x74A2 0x74A7 gancho_guardado Lo que habia en 0xFD9F
+D 0x74A7 0x757C efectos Los efectos de sonido y sus envolventes
+D 0x757C 0x7DCB musica La musica, a tres voces, y sus envolventes
+D 0x7DCB 0x8100 variables Aqui, a cero o con restos
+C 0x44d8 todas las variables a cero
+C 0x4528 se ha acabado la grabacion?
+C 0x452a vuelve a empezarla
+C 0x4530 hasta que se pulse, el titulo se repite
+C 0x4535 la partida empieza en la sala 6
+C 0x453a el mando, de verdad
+C 0x454c a jugar
+C 0x454f al acabar, el titulo
+C 0x4551 siete vidas
+C 0x4562 puntos a cero
+C 0x4565 solo una ficha
+C 0x456a la del jugador
+C 0x4588 la grabacion del titulo
+C 0x4597 doce fichas de 35 bytes
+C 0x45b0 19 objetos
+C 0x45bc quita la marca
+C 0x45ca el mando
+C 0x45cd la comida y la bebida
+C 0x45d0 las armas
+C 0x45d3 lo propio de la sala
+C 0x45d9 los demas
+C 0x45dc pasar de sala
+C 0x45e5 pierde tiempo si hay pocas fichas
+C 0x45e8 ha salido del titulo?
+C 0x45ed otra vuelta
+C 0x45f2 ante el idolo no se mueve
+C 0x45f5 lo lleva el buitre
+C 0x45fd no hay pertiga
+C 0x4602 la quita
+C 0x460b cogido por la planta
+C 0x4624 agua
+C 0x4629 pinchos
+C 0x463b mareado
+C 0x465b pisa algo?
+C 0x4668 derecha
+C 0x466d izquierda
+C 0x4680 la postura de caer
+C 0x4689 hacia la izquierda
+C 0x4692 aun no cambia de postura
+C 0x469d hacia donde mira
+C 0x46a3 algo hacia la derecha
+C 0x46a9 algo a la izquierda
+C 0x46ad algo hacia la izquierda
+C 0x46bd cae deprisa
+C 0x46c1 hacia donde va
+C 0x46df avanza de lado
+C 0x46e9 la velocidad baja poco a poco
+C 0x46f4 ha dado en una pared
+C 0x4705 sube o baja?
+C 0x470b una postura antes
+C 0x470c la postura
+C 0x4724 una columna mas adentro
+C 0x472f veinte pasos
+C 0x473d un paso menos
+C 0x4754 una ficha para las gotas
+C 0x475e tipo 8
+C 0x476a la postura de hundirse
+C 0x4784 sigue en el agua?
+C 0x478c una fila mas abajo
+C 0x4790 las gotas
+C 0x4798 quita las gotas
+C 0x47b8 un paso mas de carrerilla
+C 0x47cc una pared
+C 0x47cf una columna mas
+C 0x47d2 acarreo: ha avanzado
+C 0x47db un paso mas de carrerilla
+C 0x47ef una pared
+C 0x47f2 una columna menos
+C 0x47f5 acarreo: ha avanzado
+C 0x47fd lleva carrerilla?
+C 0x4807 deja de saltar
+C 0x480c se gasta la carrerilla
+C 0x4816 da en el techo
+C 0x4826 da en la pared
+C 0x4848 ocho pasos en el sitio
+C 0x486d ya ha lanzado
+C 0x4875 crea el arma
+C 0x4878 la fuerza, a cero
+C 0x4885 arriba?
+C 0x4889 hay que pisar suelo
+C 0x488e la postura de saltar
+C 0x489d salta
+C 0x48a4 con carrerilla, salto largo
+C 0x48aa su sonido
+C 0x48b0 sin ella, da un salto en el sitio
+C 0x48c0 mira hacia donde iba
+C 0x48c7 ocho pasos
+C 0x48cb dos filas mas arriba
+C 0x48d7 abajo?
+C 0x48df la postura de agacharse
+C 0x48fc se mueve?
+C 0x48ff pierde la carrerilla
+C 0x4903 hacia donde mira
+C 0x490f la postura de quieto
+C 0x4914 el ritmo
+C 0x4916 la primera postura
+C 0x4918 la ultima
+C 0x491a velocidad en X; un 0 no la cambia
+C 0x4922 velocidad en Y
+C 0x492c el truco OPERA pone un 0 en 0xB4FF: lee la direccion 8 de la BIOS
+C 0x4933 no quedaba ninguna
+C 0x4938 comida y bebida, llenas
+C 0x495b en el sitio por donde entro
+C 0x4968 ha llegado al suelo?
+C 0x4984 hasta la ultima postura
+C 0x49ad un paso menos mareado
+C 0x49b4 ya puede moverse
+C 0x49c4 disparo?
+C 0x49cb el arma 4 es la pertiga
+C 0x49cf con la pertiga
+C 0x49dc la fuerza que lleva
+C 0x49df la fuerza llega a 60
+C 0x49e7 pinta la barra
+C 0x49ef la ha soltado
+C 0x49f4 lanza
+C 0x4a02 a la izquierda, la otra postura
+C 0x4a0a el recorrido hacia la derecha
+C 0x4a13 a la izquierda, la postura 7
+C 0x4a28 dieciocho puntos mas abajo
+C 0x4a2d tipo 4: la pertiga
+C 0x4a30 con suelo?
+C 0x4a3f se dibuja la primera de las cuatro
+C 0x4a47 no cabe: no hay salto
+C 0x4a51 los bordes de antes, fuera
+C 0x4a5f tres puntos por debajo
+C 0x4a6d la mitad del ancho
+C 0x4a75 la loseta de debajo
+C 0x4a79 desde la loseta 0xA2 es suelo
+C 0x4a7c pisa suelo
+C 0x4a87 dos bytes por tipo
+C 0x4a92 x 32
+C 0x4ab1 la fila 0
+C 0x4ac1 la fila 19
+C 0x4ad0 la columna 0
+C 0x4afb empieza por el bit 4
+C 0x4b06 la primera loseta
+C 0x4b09 el paso a la siguiente
+C 0x4b0e 0xFF: acaba este lado
+C 0x4b11 donde esta
+C 0x4b13 desde la loseta 0xB9 es pared
+C 0x4b1b el bit de ese lado
+C 0x4b27 el bit siguiente
+C 0x4b2f once menos las fichas que hay
+C 0x4b35 200 vueltas por cada una
+C 0x4b88 la loseta de la plataforma
+C 0x4b90 donde empieza
+C 0x4b94 hacia la derecha
+C 0x4b99 se mueve cada seis vueltas
+C 0x4ba7 las que estan en el aire
+C 0x4bb0 el bit de esa arma
+C 0x4bb8 esta en el aire?
+C 0x4bbe entonces, ninguna
+C 0x4bc6 el arma elegida
+C 0x4bcc 35 bytes por ficha
+C 0x4bd9 ya hay una
+C 0x4be1 cual es
+C 0x4bea el bumeran sigue en el aire
+C 0x4bed empieza la vuelta por el otro lado
+C 0x4bf5 el doble de la fuerza
+C 0x4bf7 en contra, para frenarse
+C 0x4c0b tipo 1
+C 0x4c0f la crea
+C 0x4c17 cuanto dura cada cuarto
+C 0x4c2c el cuchillo sigue en el aire
+C 0x4c3b tipo 2
+C 0x4c48 la crea
+C 0x4c59 la granada sigue en el aire
+C 0x4c71 tipo 3
+C 0x4c73 la crea
+C 0x4c79 hacia arriba, el doble
+C 0x4c85 con un buitre basta
+C 0x4c8e uno por sala
+C 0x4c94 una vez de cada 128
+C 0x4c9d ya ha salido
+C 0x4ca5 sus datos, en la ficha de la sala
+C 0x4caa con ellos
+C 0x4caf hacia la izquierda
+C 0x4cb8 o hacia la derecha
+C 0x4ccf toca algun borde?
+C 0x4cef la salida de ese lado
+C 0x4cf4 no hay sala
+C 0x4cfc se queda en la columna 0
+C 0x4d17 la salida de ese lado
+C 0x4d25 aparece por la izquierda
+C 0x4d29 sube, no cae
+C 0x4d39 solo si la salida de abajo lo es de verdad
+C 0x4d41 arriba del todo
+C 0x4d4b 0xFE: sale del subterraneo
+C 0x4d56 el bit 7: entra cayendo
+C 0x4d5f desde arriba
+C 0x4d6c en ese borde
+C 0x4d73 quita la plataforma
+C 0x4d7d para que se pinte entero
+C 0x4d84 por aqui ha entrado
+C 0x4d87 sin nada raro
+C 0x4d93 las once fichas de los demas
+C 0x4d9b en la sala 28 y en la 60
+C 0x4da6 el jugador lo pone la sala
+C 0x4dbf va en la plataforma
+C 0x4de8 en medio de algo no cambia el mando
+C 0x4def 0xFF: fin de la grabacion
+C 0x4dfb bit 7: elige un arma
+C 0x4e0e queda de este mando?
+C 0x4e15 cuantas vueltas dura
+C 0x4e1b y el mando
+C 0x4e22 una vuelta menos
+C 0x4e2d se ha salido de las posturas?
+C 0x4e33 vuelve a la primera
+C 0x4e47 posturas desde 0
+C 0x4e4c la misma, del otro lado
+C 0x4e5f cada E pasos
+C 0x4e67 la siguiente
+C 0x4e6a la postura siguiente
+C 0x4e72 y la cuenta, a cero
+C 0x4e75 acarreo: ha cambiado
+C 0x4e82 BS: al titulo
+C 0x4e88 STOP
+C 0x4e8e espera a que la suelte
+C 0x4e93 a que la pulse otra vez
+C 0x4e98 y a que la suelte
+C 0x4ea5 x 253
+C 0x4ee0 0xFF: fin
+C 0x4ee3 un 0: fila y columna
+C 0x4efb donde va
+C 0x4f07 cuarenta columnas
+C 0x4f0c a la linea siguiente
+C 0x4f0f 25 filas
+C 0x4f14 o arriba del todo
+C 0x4f1f la posicion
+C 0x4f25 ocho bytes mas alla
+C 0x4f2f la posicion
+C 0x4fa8 los 35 bytes, a cero
+C 0x4fb3 viva
+C 0x4fb7 recien entrada
+C 0x4fbc siete fichas
+C 0x4fcb la siguiente
+C 0x4fcf todas ocupadas
+C 0x500a vuelve de un subterraneo?
+C 0x5018 X e Y
+C 0x5020 un byte de la posicion
+C 0x502e y hacia donde mira
+C 0x5038 la entrada de antes
+C 0x5043 y la sala de antes
+C 0x5066 un byte de la posicion
+C 0x5084 acarreo: esta por debajo
+C 0x508e acarreo: a la izquierda
+C 0x50ae agachado?
+C 0x50b6 dos filas mas abajo
+C 0x50d0 ocho por ocho puntos
+C 0x50e8 la granada, sin explotar
+C 0x5136 se cortan en X?
+C 0x513a en X no se tocan
+C 0x5141 x 8: en puntos
+C 0x5144 mas el alto
+C 0x5148 la Y del otro
+C 0x5156 y en Y?
+C 0x51b8 doce fichas
+C 0x51c7 es de ese tipo?
+C 0x51cc la siguiente
+C 0x51e9 lleva esa marca?
+C 0x51ee la siguiente
+C 0x520e y la sala lo sabe
+C 0x522d quince pasos
+C 0x523d no puede moverse
+C 0x5246 una menos de bebida
+C 0x524f dos menos de comida
+C 0x5258 cuantas hay
+C 0x5270 viva?
+C 0x5279 dos bytes por tipo
+C 0x5284 la rutina de su tipo
+C 0x5291 la siguiente de la lista
+C 0x535a la pertiga
+C 0x5366 mira si cabe
+C 0x5372 aun aprieta el disparo?
+C 0x5376 mas fuerza
+C 0x538e empieza el salto
+C 0x5394 posturas 0 a 6
+C 0x539d posturas 7 a 13
+C 0x53a7 ha llegado arriba
+C 0x53b0 la primera postura del jugador
+C 0x53cd lo que avanza en cada una
+C 0x541f el doble de la fuerza, hacia arriba
+C 0x5428 y hacia delante, la fuerza menos 12
+C 0x5460 hay una pared
+C 0x5464 la de al lado
+C 0x546e nueve filas mas abajo
+C 0x5477 tiene que haber suelo
+C 0x547e deja la pertiga
+C 0x548b la fuerza, a cero
+C 0x549e cuantos puntos son
+C 0x54a5 los puntos que habia
+C 0x54a8 los suma
+C 0x54b0 y los pinta
+C 0x555e ha salido de la pantalla con el
+C 0x5568 el jugador ya no esta
+C 0x556c al nido: la sala 57
+C 0x5574 despierto
+C 0x5581 se convierte en numeros
+C 0x5585 diez pasos por postura
+C 0x5599 va encima del jugador
+C 0x55a5 solo al pasar un segundo
+C 0x55a8 con una grabacion, no
+C 0x55a9 un segundo mas
+C 0x55b0 cada tres
+C 0x55bd un punto menos de comida
+C 0x55c7 y de bebida
+C 0x55cb la barra de la comida
+C 0x55d2 sin comida, muere
+C 0x55d5 y la de la bebida
+C 0x55dc sin bebida, muere
+C 0x56c7 el jugador va encima?
+C 0x56d9 los dos a la derecha
+C 0x56e4 a la izquierda
+C 0x56ee o hacia abajo
+C 0x5878 las posturas de caer
+C 0x58db la loseta del suelo falso
+C 0x58e1 se acuerda de donde estaba
+C 0x58e7 a la sala 55
+C 0x58ed o a la 58
+C 0x58f0 la sala nueva
+C 0x58f3 monta la sala
+C 0x58f6 y guarda la entrada
+C 0x5903 a la sala 44
+C 0x5910 a la sala 53
+C 0x5945 tres lanzas como mucho
+C 0x594b la baldosa que las suelta
+C 0x5956 tipo 34
+C 0x5962 seis columnas antes que el jugador
+C 0x596e la primera desde ahi
+C 0x5973 0xFF: no hay mas
+C 0x5985 una lanza mas
+C 0x598d su columna
+C 0x599b la crea
+C 0x59a9 cuatro veces de cada 256
+C 0x59cf en la fila 16
+C 0x59d8 la crea
+C 0x59ea una vez de cada 256
+C 0x59f3 rebota
+C 0x5a0a tipo 33
+C 0x5a12 rebota
+C 0x5a2d la crea, sin velocidad
+C 0x5a30 y la apunta al jugador
+C 0x5a8f la primera vez
+C 0x5a95 cuenta las gemas
+C 0x5a9e y toca la musica
+C 0x5aae cada 50 vueltas
+C 0x5ac6 tipo 51: una gema
+C 0x5ad0 x 3
+C 0x5ad4 a que columna va
+C 0x5adf espera 256 vueltas
+C 0x5ae5 donde se apuntan las gemas
+C 0x5af3 esta cogida?
+C 0x5af9 las cinco: a la sala 29
+C 0x5b02 los datos del jugador en esa sala
+C 0x5b0d siete bytes por puerta
+C 0x5b1a la sala de la primera que falta
+C 0x5b29 y entra
+C 0x5b31 ha acabado la grabacion?
+C 0x5b39 anda solo hasta Livingstone
+C 0x5b42 Livingstone, supongo
+C 0x5b48 le contesta que no
+C 0x5b4e Continuara, y OK
+C 0x5b66 cinco
+C 0x5b73 uno menos
+C 0x5b83 tipo 54
+C 0x5b98 tipo 55
+C 0x5ba7 la segunda postura
+C 0x5bc8 dos bytes por decorado
+C 0x5bcd donde empieza cada uno
+C 0x5bd4 el decorado
+C 0x5bda cuantas piezas lleva
+C 0x5bdf la fila
+C 0x5be5 x 32
+C 0x5bf2 mas la columna
+C 0x5bfe la pieza
+C 0x5c02 su ancho
+C 0x5c04 y su alto
+C 0x5c06 las filas de la pieza
+C 0x5c08 una loseta
+C 0x5c0a la 0 no tapa
+C 0x5c0c la pone en el mapa
+C 0x5c0f hasta el ancho de la pieza
+C 0x5c11 a la fila siguiente
+C 0x5c1d cuatro bytes por pieza
+C 0x5c23 la pieza siguiente
+C 0x5c28 el mapa entero
+C 0x5c4e la ficha de la sala
+C 0x5c56 cuantos son
+C 0x5c60 ya recogido?
+C 0x5c69 tipo 0: es el jugador
+C 0x5c72 el jugador ya esta?
+C 0x5c86 nueve bytes cada uno
+C 0x5c97 cuantas rutinas
+C 0x5c9c una por una
+C 0x5cc4 la sala 45
+C 0x5cc9 la 47
+C 0x5cce la 49
+C 0x5cd3 la 50
+C 0x5d12 las dos losetas del puente
+C 0x5d25 tantas como lleve puestas
+C 0x5d2a las filas 16 y 17
+C 0x5d8b borra los tres canales
+C 0x5d98 todos los tonos, sin ruido
+C 0x5da0 canal A
+C 0x5da7 canal B
+C 0x5dae canal C
+C 0x5e6c volumen del canal A
+C 0x5e74 y su periodo
+C 0x5e79 el periodo, por dos
+C 0x5e85 y su byte alto, con lo que se lleva
+C 0x5e94 volumen del canal B
+C 0x5e9c y su periodo
+C 0x5ea1 el periodo, por dos
+C 0x5ead y su byte alto
+C 0x5ebc volumen del canal C
+C 0x5ec4 y su periodo
+C 0x5ec9 el periodo, por dos
+C 0x5ed5 y su byte alto
+C 0x5ede la mezcla
+C 0x5ee8 no ha cambiado
+C 0x5ee9 el ruido, si ha cambiado
+C 0x5f09 queda nota?
+C 0x5f1b la partitura ha dicho que pare
+C 0x5f24 sigue leyendo ordenes
+C 0x5f2f ya acabo
+C 0x5f46 0x80: vuelta a empezar
+C 0x5f55 0x81: se queda asi
+C 0x5f6a suma al volumen
+C 0x5f6b de 0 a 15
+C 0x5f8c 0x80: vuelta a empezar
+C 0x5f9b 0x81: se queda asi
+C 0x5fb5 con signo
+C 0x5fba suma al periodo
+C 0x5fc8 la orden
+C 0x5fcf dos bytes por orden
+C 0x5fe1 la partitura a la que va
+C 0x5ff6 el periodo
+C 0x6000 lo que dura
+C 0x6010 las envolventes, desde el principio
+C 0x60c7 la pila esta vacia: fin
+C 0x614c dos bytes por decorado
+C 0x6151 donde empieza cada uno
+C 0x617e ya vuelve a la mano
+C 0x6184 ha dado las cuatro partes
+C 0x6194 primer cuarto: hacia la izquierda y arriba
+C 0x61a0 el segundo
+C 0x61ac el tercero
+C 0x61b8 el cuarto
+C 0x61c2 un paso menos de este cuarto
+C 0x61ce cuarto siguiente
+C 0x61d5 al cuarto siguiente
+C 0x621a a tope
+C 0x6224 a tope
+C 0x623a otra vez la misma X
+C 0x6245 y otra
+C 0x6263 desde la posicion anterior
+C 0x6289 negativo
+C 0x62a4 cada cuantos pasos cambia
+C 0x62a5 mira a la izquierda: las otras posturas
+C 0x62ae la primera
+C 0x62b0 la ultima
+C 0x62fd filas 0 a 19
+C 0x6323 el alto
+C 0x6326 y el ancho
+C 0x633e los tramos
+C 0x634b con el bumeran
+C 0x6356 con el cuchillo
+C 0x6361 o con la granada
+C 0x639e 500 puntos
+C 0x63ac a la izquierda
+C 0x63bf hacia arriba
+C 0x63ce tres filas de margen
+C 0x63d4 hacia la derecha
+C 0x63d8 o hacia la izquierda
+C 0x63e3 hacia arriba
+C 0x63fa el triple
+C 0x640b muerto o mareado, no tira
+C 0x6412 la postura de tirar
+C 0x641a una de cada tres veces
+C 0x6421 dos disparos a la vez
+C 0x647d una de cada cinco veces
+C 0x64ae el sonido de lanzar
+C 0x64ba que tipo lanza
+C 0x64ce la marca de quien lo lanza
+C 0x64dd uno mas en el aire
+C 0x64e4 el guion
+C 0x652a quien lo lanzo
+C 0x6533 uno menos en el aire
+C 0x65b1 quedan pasos en este tramo?
+C 0x65ba 0xFF: vuelve al primero
+C 0x65c3 pasos
+C 0x65c6 la velocidad en X
+C 0x65cc y en Y
+C 0x65da se anima
+C 0x65de un paso menos
+C 0x6612 una gema mas
+C 0x6616 y una vida
+C 0x661f lo borra
+C 0x6629 que objeto es
+C 0x6634 marcado
+C 0x663c vuelve a empezar
+C 0x664d sube o baja?
+C 0x66aa ya le han dado
+C 0x66ad con uno basta
+C 0x66b8 una vez de cada 128
+C 0x66cf a menos de cuatro filas
+C 0x66dd y a mas de seis columnas
+C 0x66ec 500 puntos
+C 0x66f3 en esta sala no sale mas
+C 0x66fe espera
+C 0x6715 en el tercer tramo dispara
+C 0x6718 15 pasos quieto
+C 0x672b hacia la derecha
+C 0x6736 dos columnas delante
+C 0x6739 tipo 46: el tiro
+C 0x6741 el tiro
+C 0x6744 su sonido
+C 0x674d diez mil
+C 0x6757 mil
+C 0x6764 cien
+C 0x6770 diez
+C 0x678f 0xFF: fin de las cifras
+C 0x679e cinco menos las que se piden
+C 0x67ae su caracter
+C 0x67b0 la escribe
+C 0x67bc un espacio
+C 0x67ca la fila 21
+C 0x67d5 ya tiene siete
+C 0x67dc el dibujo de una vida
+C 0x67ef sesenta
+C 0x67f7 sesenta
+C 0x680f fila 21, columna 19
+C 0x6812 cinco cifras
+C 0x6943 un jp
+C 0x695b el cursor y los dos mandos
+C 0x6963 la palanca esta quieta
+C 0x696e sin pulsar
+C 0x6975 las cuatro teclas de moverse
+C 0x697a cuantas son
+C 0x697c las teclas
+C 0x697e y su fila
+C 0x697f un bit por tecla
+C 0x698a pulsada
+C 0x6991 junta mandos y teclas
+C 0x6999 cuenta hasta la direccion
+C 0x69a0 sus bits
+C 0x69a8 bit 4: disparo
+C 0x69e7 las cuatro armas
+C 0x69e9 teclas 4, 3, 2 y 1
+C 0x6a01 fila 7, BS
+C 0x6a07 fila 7, STOP
+C 0x6a0e fila 8, el espacio
+C 0x7458 hay musica
+C 0x748c una interrupcion mas
+C 0x7490 50: un segundo
+C 0x7498 avisa
+C 0x4530 hasta que se pulse, el titulo se repite
+C 0x4ea5 el 253 de la cuenta del azar
+C 0x552b no hace nada: este tipo solo se pinta
+C 0x6a45 la fila por 2
+C 0x6a46 por 4
+C 0x6a47 por 8: la linea
+C 0x6a4a la columna por 2
+C 0x6a4c por 6: el punto
+C 0x6bff 8 lineas por loseta
+C 0x6c00 por 4
+C 0x6c01 por 8: su linea entre las losetas
+C 0x6c6b 8 lineas por loseta
+C 0x6c6c por 4
+C 0x6c6d por 8: su linea entre las losetas

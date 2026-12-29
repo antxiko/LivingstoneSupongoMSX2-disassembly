@@ -1,0 +1,217 @@
+0x0100  # entrada
+0x4522  # espera_titulo, por la forma
+0x457A  # pon_grabacion, por la forma
+0x458F  # borra_fichas, por la forma
+0x45B0  # repone_objetos, por la forma
+0x45C7  # empieza_sala, por la forma
+0x45EF  # jugador, por la forma
+0x45F9  # quita_pertiga, por la forma
+0x46F9  # pose_salto, por la forma
+0x4855  # lanza_arma, por la forma
+0x487D  # mira_salto, por la forma
+0x4914  # lee_postura, por la forma
+0x4929  # pierde_vida, por la forma
+0x49B7  # carga_arma, por la forma
+0x49D5  # sube_fuerza, por la forma
+0x4A4E  # mira_suelo, por la forma
+0x4A81  # tamano_ficha, por la forma
+0x4AF2  # mira_paredes, por la forma
+0x4B2F  # freno, por la forma
+0x4B43  # carga_sala, por la forma
+0x4B85  # plataforma_si_pisa, por la forma
+0x4B8B  # pon_plataforma, por la forma
+0x4BA3  # elige_arma, por la forma
+0x4BA7  # pon_arma, por la forma
+0x4BC6  # crea_arma, por la forma
+0x4C28  # crea_cuchillo, por la forma
+0x4C56  # crea_granada, por la forma
+0x4C85  # llega_buitre, por la forma
+0x4D6F  # entra_sala, por la forma
+0x4D8B  # limpia_y_monta, por la forma
+0x4DAB  # quita_plataforma, por la forma
+0x4DBC  # mira_derecha, por la forma
+0x4DC7  # mira_izquierda, por la forma
+0x4E29  # anima_una, por la forma
+0x4E3B  # anima_vuelta, por la forma
+0x4E9E  # azar, por la forma
+0x4EBF  # multiplica, por la forma
+0x4EDF  # escribe, por la forma
+0x4EFB  # pon_letra, por la forma
+0x4F1C  # fija_sitio, por la forma
+0x4F2C  # vuelve_atras, por la forma
+0x4F3D  # ficha_de_sala, por la forma
+0x4FA4  # borra_ficha, por la forma
+0x4FBC  # busca_hueco, por la forma
+0x4FE8  # baja, por la forma
+0x500A  # guarda_entrada, por la forma
+0x5011  # guarda_entrada, por la forma
+0x505D  # vuelve_a_la_entrada, por la forma
+0x50AB  # toca_agachado, por la forma
+0x50C6  # toca_bumeran, por la forma
+0x50D7  # toca_granada, por la forma
+0x50FC  # toca_cuchillo, por la forma
+0x51B6  # busca_tipo, por la forma
+0x51D8  # busca_marca, por la forma
+0x5227  # marea_jugador, por la forma
+0x5255  # mueve_fichas, por la forma
+0x535A  # rut_pertiga, por la forma
+0x5418  # suelta_pertiga, por la forma
+0x547A  # deja_pertiga, por la forma
+0x548F  # rut_puntos, por la forma
+0x555E  # al_nido, por la forma
+0x557D  # pon_puntos, por la forma
+0x5590  # rut_sudor, por la forma
+0x55A0  # gasta_comida, por la forma
+0x56C4  # arrastra_jugador, por la forma
+0x586C  # rut_gota, por la forma
+0x58D8  # trampilla, por la forma
+0x58FA  # paso_43, por la forma
+0x5907  # paso_52, por la forma
+0x593E  # lanzas_32, por la forma
+0x5942  # suelta_lanzas, por la forma
+0x59A0  # llega_tipo_24, por la forma
+0x59DB  # llega_tipo_25, por la forma
+0x59FA  # llega_tornado, por la forma
+0x5A19  # crea_hacia_jugador, por la forma
+0x5A8C  # idolo_28, por la forma
+0x5AD8  # elige_puerta, por la forma
+0x5B2C  # final, por la forma
+0x5B66  # cinco_segundos, por la forma
+0x5B7A  # dice_livingstone, por la forma
+0x5BA2  # segundos_bocadillos, por la forma
+0x5BB7  # monta_decorado, por la forma
+0x5C36  # crea_gente, por la forma
+0x5C93  # rutinas_sala, por la forma
+0x5CB6  # pon_loseta, por la forma
+0x5CC1  # puentes_al_entrar, por la forma
+0x5D87  # pon_musica, por la forma
+0x5DB5  # pon_efecto, por la forma
+0x5DCB  # canal_libre, por la forma
+0x5DE7  # pon_canal, por la forma
+0x5E3B  # toca, por la forma
+0x5E62  # escribe_psg, por la forma
+0x5EDA  # manda_el_mezclador, por la forma
+0x5EF5  # paso_canal, por la forma
+0x5F2B  # envolvente_volumen, por la forma
+0x5F71  # envolvente_tono, por la forma
+0x5FC2  # lee_orden, por la forma
+0x5FD5  # mus_fin, por la forma
+0x5FDF  # mus_llama, por la forma
+0x5FF0  # mus_nota, por la forma
+0x6085  # mus_env_volumen, por la forma
+0x6098  # mus_env_tono, por la forma
+0x60AB  # mus_salta, por la forma
+0x60B7  # mus_vuelve, por la forma
+0x60E8  # orden_siguiente, por la forma
+0x60F1  # mete_vuelta, por la forma
+0x6102  # saca_vuelta, por la forma
+0x617B  # curva_bumeran, por la forma
+0x61D9  # pon_sitio, por la forma
+0x61F2  # lee_sitio, por la forma
+0x6203  # resto_acelera, por la forma
+0x620D  # resto_frena, por la forma
+0x6217  # cae_mas, por la forma
+0x6221  # sube_mas, por la forma
+0x622B  # avanza_doble, por la forma
+0x624D  # resto_rozamiento, por la forma
+0x6260  # avanza, por la forma
+0x6341  # le_han_dado, por la forma
+0x6344  # le_dan, por la forma
+0x63CB  # misma_altura, por la forma
+0x63DF  # jugador_encima, por la forma
+0x63FF  # g_apunta, por la forma
+0x642D  # g_recto, por la forma
+0x6469  # g_al_azar, por la forma
+0x6520  # p_acaba, por la forma
+0x6608  # g_gema, por la forma
+0x661F  # recoge, por la forma
+0x6637  # rebota_y_mata, por la forma
+0x6645  # vuela, por la forma
+0x66A7  # sale_escondido, por la forma
+0x66E7  # g_escondido, por la forma
+0x674A  # a_decimal, por la forma
+0x6750  # cifra_10000, por la forma
+0x675C  # cifra_1000, por la forma
+0x6763  # a_decimal, por la forma
+0x6769  # cifra_100, por la forma
+0x6775  # cifra_10, por la forma
+0x6794  # escribe_numero, por la forma
+0x67D2  # gana_vida, por la forma
+0x6937  # pon_interrupcion, por la forma
+0x6957  # lee_mando, por la forma
+0x6978  # teclas_de_lista, por la forma
+0x69E2  # lee_numeros, por la forma
+0x6A56  # dir_vram, por la forma
+0x6AD2  # rio_de_29, por la forma
+0x6B9E  # marca_arma, por la forma
+0x7454  # enciende_musica, por la forma
+0x7486  # interrupcion, por la forma
+0x4B5F  # sala 0
+0x4B65  # sala 1
+0x4B6B  # sala 42
+0x4B71  # sala 38
+0x4B77  # sala 37
+0x4B7D  # sala 0
+0x52A4  # tipo 1
+0x52E8  # tipo 2
+0x5308  # tipo 3
+0x533D  # tipo 6
+0x54B3  # tipo 7
+0x552B  # tipo 55
+0x570B  # tipo 9
+0x5793  # tipo 10
+0x57B4  # tipo 24
+0x57E4  # tipo 33
+0x57EF  # tipo 34
+0x5818  # tipo 35
+0x5821  # tipo 39
+0x58A3  # tipo 51
+0x5914  # sala 45
+0x5920  # sala 35
+0x592C  # sala 29
+0x5932  # sala 30
+0x5938  # sala 31
+0x5A42  # sala 35
+0x5A6E  # sala 49
+0x5A7D  # sala 50
+0x628F  # tipo 50
+0x6037  # orden 6
+0x6040  # orden 10
+0x605D  # orden 8
+0x607A  # orden 12
+0x60DC  # orden 22
+0x62B4  # de un guion
+0x644D  # de un guion
+0x6459  # de un guion
+0x645F  # de un guion
+0x6489  # de un guion
+0x6599  # de un guion
+0x65A5  # de un guion
+0x65E4  # de un guion
+0x65F6  # de un guion
+0x6664  # de un guion
+0x4ED8  # nadie
+0x50F0  # nadie
+0x5CD9  # rutina puesta como guion
+0x5CE8  # rutina puesta como guion
+0x6364  # rutina puesta como guion
+0x636C  # rutina puesta como guion
+0x6374  # rutina puesta como guion
+0x637A  # rutina puesta como guion
+0x69C1  # nadie
+0x6E17  # nadie
+0x6E4F  # nadie
+0x6E7D  # nadie
+0x6FD2  # nadie
+0x7464  # nadie
+0x64FB  # proyectil
+0x6537  # proyectil
+0x6554  # proyectil
+0x6563  # proyectil
+0x656A  # proyectil
+0x658C  # proyectil
+0x6E84  # nadie
+0x7013  # nadie
+0x6E9A  # nadie
+0x7035  # nadie
+0x705B  # nadie

@@ -1,0 +1,90 @@
+# Generado por tools/anota.py a partir de src/arranque.mano. No se edita.
+L 0xC01E arranca Lo llama la ROM del disco; con acarreo, a cargar
+L 0xC050 lee_el_juego 32 sectores a 0x8000, y de ahi a su sitio
+L 0xC082 lee_la_memoria_de_video 256 sectores, de 32 en 32
+L 0xC083 un_trozo_de_video 16 KB
+L 0xC0C3 a_la_vram 256 bytes cada vez
+L 0xC0DA sigue_el_video Hasta dar la vuelta
+L 0xC0DE sin_sprites El registro 8 del chip de video
+L 0xC0E9 llama_a_la_subrom La rutina IX de la otra ROM
+L 0xC0F0 llama_a_la_bios La rutina IX
+D 0xC000 0xC01E cabecera La de un disco: OPERA SA, dos caras de sectores de 512 bytes
+D 0xC0F7 0xC0F9 donde_va Direccion donde toca copiar
+D 0xC0F9 0xC200 restos Un trozo de MSX-DOS, COMMAND.COM, de quien hizo el disco
+C 0xc01e la primera vez vuelve: todavia no hay que arrancar
+C 0xc01f la pila, debajo del sistema del disco
+C 0xc022 SCREEN 8, de 256 colores
+C 0xc024 CHGMOD
+C 0xc028 la rutina IX de la otra ROM
+C 0xc02b el registro 8 del chip de video
+C 0xc02e DISSCR: apaga la pantalla
+C 0xc032 la rutina IX
+C 0xc035 el color del borde
+C 0xc03a CHGCLR
+C 0xc03e la rutina IX de la otra ROM
+C 0xc041 la ROM del disco, a la vista
+C 0xc044 desde el principio
+C 0xc045 256 sectores, de 32 en 32
+C 0xc048 A a cero, y sin acarreo
+C 0xc049 el juego empieza en 0x0100
+C 0xc04c direccion donde toca copiar
+C 0xc050 guarda A y banderas mientras llama a la BIOS
+C 0xc051 guarda A y banderas mientras llama a la BIOS
+C 0xc055 A y banderas otra vez: el primer sector es el 257
+C 0xc056 el primer sector es el 257
+C 0xc058 A a cero, para DSKIO: lee sectores
+C 0xc059 0x0100 mas E
+C 0xc05b 16 KB
+C 0xc05d donde lee
+C 0xc060 disco de 80 pistas, una cara
+C 0xc062 DSKIO: lee sectores
+C 0xc065 la RAM otra vez
+C 0xc06b direccion donde toca copiar
+C 0xc06f 16 KB
+C 0xc072 copia BC bytes de HL a DE en: direccion donde toca copiar
+C 0xc074 direccion donde toca copiar
+C 0xc078 A y banderas otra vez: van dos trozos
+C 0xc079 van dos trozos?
+C 0xc07b al juego
+C 0xc080 32 sectores a 0x8000, y de ahi a su sitio
+C 0xc082 A a cero, y sin acarreo
+C 0xc083 guarda A y banderas: hace falta para otra cosa
+C 0xc086 A a cero, para DSKIO
+C 0xc08f DSKIO
+C 0xc092 A y banderas otra vez, como en 0xC083
+C 0xc093 guarda A y banderas: hace falta para otra cosa
+C 0xc097 x 2: DSKIO
+C 0xc09b A a cero, y sin acarreo
+C 0xc09c sin interrupciones mientras: el sector por 2
+C 0xc0a1 guarda A y banderas: hace falta para otra cosa (el sector por 2)
+C 0xc0a2 guarda DE: hace falta para otra cosa (el sector por 2)
+C 0xc0a3 el sector por 2, por 4 y por 8: que trozo de 16 KB
+C 0xc0ae al VDP
+C 0xc0b0 el registro 14: ese trozo
+C 0xc0b2 al VDP
+C 0xc0b4 DE otra vez: al VDP
+C 0xc0b5 A y banderas otra vez: al VDP
+C 0xc0b6 al VDP
+C 0xc0bb para escribir
+C 0xc0bd al VDP
+C 0xc0c1 64 veces 256
+C 0xc0c6 no: 256 bytes cada vez
+C 0xc0c8 vuelven las interrupciones, y con ellas la musica
+C 0xc0c9 A y banderas otra vez: ya esta la pantalla de carga
+C 0xc0cc ya esta la pantalla de carga?
+C 0xc0ce no: hasta dar la vuelta
+C 0xc0d0 guarda A y banderas mientras llama a llama_a_la_bios
+C 0xc0d1 A a cero, para la rutina IX
+C 0xc0d2 ENASCR: enciende la pantalla, y sigue leyendo
+C 0xc0d6 la rutina IX
+C 0xc0d9 A y banderas otra vez, como en 0xC0D0
+C 0xc0db no: 16 KB
+C 0xc0dd fin de sigue_el_video
+C 0xc0de sin interrupciones mientras: sin sprites y con toda la memoria
+C 0xc0df sin sprites y con toda la memoria
+C 0xc0e1 al VDP
+C 0xc0e5 al VDP
+C 0xc0e7 vuelven las interrupciones, y con ellas la musica
+C 0xc0e8 fin de sin_sprites
+C 0xc0ed CALSLT: llama a otra ranura
+C 0xc0f4 CALSLT: llama a otra ranura

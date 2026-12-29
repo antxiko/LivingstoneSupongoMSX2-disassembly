@@ -1,0 +1,117 @@
+45c5 la pila del principio
+7dcb el mando: arriba, abajo, izquierda, derecha y disparo
+7dcc interrupciones que lleva el segundo
+7dcf 1 se juega, 0 grabacion, 0xFF grabacion acabada
+7dd0 no 0: el titulo, para salir de la vuelta
+7dd2 bit 7, hay musica; bit 6, ha pasado un segundo
+7dd3 las vidas
+7dd5 la sala
+7dd6 se pone y no se lee
+7dda la loseta que pisa
+7ddc fichas que quedan por mover
+7dde los viveres
+7ddf el agua
+7de0 cuenta para mover el rio
+7de1 lanzas a la vez
+7de2 gemas recogidas
+7de3 el arma elegida; en los bits altos, cuales estan en el aire
+7de4 el arma marcada en el marcador
+7de5 como esta el jugador
+7de6 fichas del tipo 39 a la vez
+7de7 la fuerza del disparo
+7de9 en que cuarto de la vuelta va el bumeran
+7deb la tecla de arma pulsada
+7ded cuenta de la plataforma
+7dee columna y fila de la plataforma
+7df0 0 no hay plataforma, 1 a la derecha, 2 a la izquierda, 3 baja
+7df1 losetas del puente izquierdo
+7df2 losetas del puente derecho
+7df3 segundos para gastar comida
+7df4 cuenta del idolo
+7df5 gemas que le quedan por contar al idolo
+7df6 vueltas que quedan de este mando grabado
+7df7 0xFF, vuelve de un subterraneo
+7df9 por donde va en la lista de fichas
+7dfb por donde va en el grupo que se pinta
+7dfd el grupo de fichas que se tocan
+7e15 donde estaba la figura
+7e17 lo que media la figura
+7e18 el alto que tenia la figura
+7e19 cuantas fichas hay en el grupo
+7e1a el rectangulo del grupo: por la izquierda
+7e1b el rectangulo del grupo: por la derecha
+7e1c el rectangulo del grupo: por arriba
+7e1d el rectangulo del grupo: por abajo
+7e1e si se ha metido otra en el grupo
+7e1f donde va el rectangulo en la pantalla
+7e21 lo que mide el rectangulo
+7e22 el alto del rectangulo
+7e23 donde se monta el rectangulo
+7e24 la linea donde se monta el rectangulo
+7e25 su columna y su fila en losetas
+7e27 cuantas losetas tiene
+7e29 lo que sobra hasta la primera loseta
+7e2b como estaba la ficha antes
+7e31 la semilla del azar
+7e37 para guardar un momento
+7e39 para guardar un momento
+7e3b para guardar un momento
+7e3d para guardar un momento
+7e3e para guardar un momento
+7e41 fila y columna del cursor
+7e42 la fila del cursor
+7e43 los puntos
+7e47 por donde va en la lista
+7e49 ancho de la figura
+7e4b alto de la figura
+7e4d el recorrido del salto con pertiga
+7e4f lo que queda de este cuarto de vuelta
+7e50 lo que dura cada cuarto
+7e51 las rutinas propias de la sala
+7e53 por donde va la grabacion
+7e55 que numero de puntos sale
+7e57 la ficha de la sala
+7e59 la ficha del jugador
+7e5a las fichas
+7e65 la columna del jugador
+7e67 la fila del jugador
+7e7e el orden del jugador en la lista
+7e7f la ficha del bumeran
+7e80 las fichas, menos la del jugador
+7ea5 la ficha del cuchillo
+7ecb la ficha de la granada
+7ef1 la ficha de la pertiga
+7f17 las siete fichas de los demas
+8021 el final de las fichas
+8022 cuantas fichas hay en la lista
+8023 la lista de fichas
+8025 el final de la lista
+8045 las cifras de un numero
+804b por donde entro el jugador
+8050 la entrada guardada
+8056 el canal A
+8057 el canal A, desde el periodo
+806f el canal B
+8088 el canal C
+80a1 periodo del ruido, con el bit 7 si ha cambiado
+80a2 la mezcla del PSG: registro 7
+80a3 que canal se esta tocando
+80a4 la pila del canal A
+80ae la pila del canal B
+80b8 la pila del canal C
+80c2 si hay que pintarlo todo otra vez
+80c3 el mapa de losetas de la pantalla
+80c4 el mapa de losetas de la pantalla
+8393 la fila 18 del mapa
+8394 la fila 18 del mapa, una columna mas alla
+83b9 el final de la fila 18
+83ba la ultima loseta de la fila 18
+83e3 el mapa anterior
+d000 donde se pone el truco OPERA
+d005 hasta donde llega el truco
+d008 que enemigos quita el truco
+f3eb el color del borde
+faf7 la ranura de la otra ROM
+fcc0 la ranura de la BIOS
+fd9f el gancho de la interrupcion
+fda0 el gancho de la interrupcion
